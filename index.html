@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🌸 Za tebe</title>
+
+<style>
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background: radial-gradient(circle at bottom, #0a2a1f, #000);
+  font-family: "Segoe UI", sans-serif;
+}
+
+.stars span{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:.8;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.2}
+  to{opacity:1}
+}
+
+.container{
+   position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+}
+
+.flower{
+  position:relative;
+  width:200px;
+  height:200px;
+  transform-origin:bottom center;
+  animation: grow 2.5s ease-out forwards;
+  cursor:pointer;
+}
+
+@keyframes grow{
+  from{transform:scale(0)}
+  to{transform:scale(1)}
+}
+
+.petal{
+  position:absolute;
+  width:60px;
+  height:100px;
+  background:linear-gradient(to top,#ff3d7f,#ffd1e6);
+  border-radius:50%;
+  top:20px;
+  left:70px;
+  transform-origin:bottom center;
+  animation: bloom 3s infinite alternate ease-in-out;
+}
+
+@keyframes bloom{
+  from{transform:rotate(var(--r)) scale(.85)}
+  to{transform:rotate(var(--r)) scale(1.05)}
+}
+
+.center{
+  position:absolute;
+  width:45px;
+  height:45px;
+  background:radial-gradient(circle,#fff176,#f9a825);
+  border-radius:50%;
+  top:80px;
+  left:78px;
+  box-shadow:0 0 25px gold;
+}
+
+.stem{
+  position:absolute;
+  width:8px;
+  height:180px;
+  background:linear-gradient(to top,#1b5e20,#81c784);
+  top:180px;
+  left:96px;
+  border-radius:5px;
+  transform-origin:top;
+  animation: stem 2.5s ease-out forwards;
+}
+
+@keyframes stem{
+  from{transform:scaleY(0)}
+  to{transform:scaleY(1)}
+}
+
+.message{
+  position:absolute;
+  top:-80px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#ffd1e6;
+  font-size:22px;
+  opacity:0;
+  transition:.6s;
+  text-shadow:0 0 10px pink;
+}
+
+.show{
+  opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+  <div class="flower" onclick="showMsg()">
+    <div class="petal" style="--r:0deg"></div>
+    <div class="petal" style="--r:60deg"></div>
+    <div class="petal" style="--r:120deg"></div>
+    <div class="petal" style="--r:180deg"></div>
+    <div class="petal" style="--r:240deg"></div>
+    <div class="petal" style="--r:300deg"></div>
+    <div class="center"></div>
+    <div class="stem"></div>
+    <div class="message" id="msg">Za Legendicu 🌸</div>
+  </div>
+</div>
+
+<script>
+for(let i=0;i<120;i++){
+  let s=document.createElement("span");
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*2+"s";
+  document.querySelector(".stars").appendChild(s);
+}
+
+function showMsg(){
+  document.getElementById("msg").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
