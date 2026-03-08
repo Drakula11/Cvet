@@ -1,148 +1,558 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr">
 <head>
-<meta charset="UTF-8">
-<title>🌸 Za tebe</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srećan 8. mart</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<style>
-html,body{
-  margin:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  background: radial-gradient(circle at bottom, #0a2a1f, #000);
-  font-family: "Segoe UI", sans-serif;
-}
+    :root {
+      --pink1: #ffd6e7;
+      --pink2: #ffc2d1;
+      --pink3: #f7a8c4;
+      --purple: #e7c6ff;
+      --text: #7a2550;
+      --deep: #c83f7d;
+      --leaf1: #5cc56c;
+      --leaf2: #2f9445;
+      --gold1: #ffe68a;
+      --gold2: #ffbe3b;
+    }
 
-.stars span{
-  position:absolute;
-  width:2px;
-  height:2px;
-  background:white;
-  opacity:.8;
-  animation: twinkle 2s infinite alternate;
-}
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.55), transparent 32%),
+        linear-gradient(135deg, var(--pink1), var(--pink2), var(--pink3), var(--purple));
+      position: relative;
+    }
 
-@keyframes twinkle{
-  from{opacity:.2}
-  to{opacity:1}
-}
+    .glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.34), transparent 70%);
+      filter: blur(10px);
+      z-index: 0;
+      animation: breathe 5s ease-in-out infinite;
+    }
 
-.container{
-   position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%, -50%);
-}
+    .petals-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
 
-.flower{
-  position:relative;
-  width:200px;
-  height:200px;
-  transform-origin:bottom center;
-  animation: grow 2.5s ease-out forwards;
-  cursor:pointer;
-}
+    .petals-bg span {
+      position: absolute;
+      top: -10%;
+      width: 22px;
+      height: 16px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,182,210,0.9));
+      border-radius: 70% 0 70% 0;
+      opacity: 0.8;
+      box-shadow: 0 0 10px rgba(255,255,255,0.3);
+      animation: fall linear infinite;
+    }
 
-@keyframes grow{
-  from{transform:scale(0)}
-  to{transform:scale(1)}
-}
+    .petals-bg span:nth-child(1)  { left: 6%;  animation-duration: 10s; animation-delay: 0s; }
+    .petals-bg span:nth-child(2)  { left: 14%; animation-duration: 13s; animation-delay: 2s; }
+    .petals-bg span:nth-child(3)  { left: 22%; animation-duration: 11s; animation-delay: 4s; }
+    .petals-bg span:nth-child(4)  { left: 33%; animation-duration: 15s; animation-delay: 1s; }
+    .petals-bg span:nth-child(5)  { left: 44%; animation-duration: 12s; animation-delay: 5s; }
+    .petals-bg span:nth-child(6)  { left: 54%; animation-duration: 14s; animation-delay: 3s; }
+    .petals-bg span:nth-child(7)  { left: 65%; animation-duration: 10s; animation-delay: 6s; }
+    .petals-bg span:nth-child(8)  { left: 76%; animation-duration: 13s; animation-delay: 2s; }
+    .petals-bg span:nth-child(9)  { left: 86%; animation-duration: 11s; animation-delay: 7s; }
+    .petals-bg span:nth-child(10) { left: 93%; animation-duration: 16s; animation-delay: 1s; }
 
-.petal{
-  position:absolute;
-  width:60px;
-  height:100px;
-  background:linear-gradient(to top,#ff3d7f,#ffd1e6);
-  border-radius:50%;
-  top:20px;
-  left:70px;
-  transform-origin:bottom center;
-  animation: bloom 3s infinite alternate ease-in-out;
-}
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(50vh) rotate(180deg) translateX(24px);
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg) translateX(-24px);
+        opacity: 0;
+      }
+    }
 
-@keyframes bloom{
-  from{transform:rotate(var(--r)) scale(.85)}
-  to{transform:rotate(var(--r)) scale(1.05)}
-}
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
 
-.center{
-  position:absolute;
-  width:45px;
-  height:45px;
-  background:radial-gradient(circle,#fff176,#f9a825);
-  border-radius:50%;
-  top:80px;
-  left:78px;
-  box-shadow:0 0 25px gold;
-}
+    .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 20px;
+    }
 
-.stem{
-  position:absolute;
-  width:8px;
-  height:180px;
-  background:linear-gradient(to top,#1b5e20,#81c784);
-  top:180px;
-  left:96px;
-  border-radius:5px;
-  transform-origin:top;
-  animation: stem 2.5s ease-out forwards;
-}
+    .title {
+      color: var(--text);
+      font-size: clamp(1.35rem, 2.5vw, 2rem);
+      font-weight: 700;
+      text-shadow: 0 2px 12px rgba(255,255,255,0.6);
+      margin-bottom: 16px;
+      animation: fadeDown 1s ease;
+    }
 
-@keyframes stem{
-  from{transform:scaleY(0)}
-  to{transform:scaleY(1)}
-}
+    .subtitle {
+      color: #8d3a61;
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+      opacity: 0.95;
+      animation: fadeDown 1.2s ease;
+    }
 
-.message{
-  position:absolute;
-  top:-80px;
-  left:50%;
-  transform:translateX(-50%);
-  color:#ffd1e6;
-  font-size:22px;
-  opacity:0;
-  transition:.6s;
-  text-shadow:0 0 10px pink;
-}
+    .flower-wrap {
+      position: relative;
+      width: 280px;
+      height: 390px;
+      margin: 0 auto;
+      cursor: pointer;
+      animation: floatFlower 3.5s ease-in-out infinite;
+      transition: transform 0.25s ease;
+      user-select: none;
+    }
 
-.show{
-  opacity:1;
-}
-</style>
+    .flower-wrap:hover {
+      transform: scale(1.04);
+    }
+
+    .flower-wrap.open .petal {
+      transform-origin: center center;
+    }
+
+    .flower {
+      position: absolute;
+      left: 50%;
+      top: 34%;
+      transform: translate(-50%, -50%);
+      width: 190px;
+      height: 190px;
+    }
+
+    .petal {
+      position: absolute;
+      width: 82px;
+      height: 118px;
+      left: 50%;
+      top: 50%;
+      background: linear-gradient(180deg, #ff8fba, #ff4f93);
+      border-radius: 52% 52% 45% 45%;
+      box-shadow:
+        inset 0 8px 14px rgba(255,255,255,0.28),
+        0 10px 20px rgba(180, 30, 90, 0.24);
+      transition: transform 0.8s ease;
+    }
+
+    .petal::after {
+      content: "";
+      position: absolute;
+      inset: 16px 28px 18px 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      filter: blur(6px);
+    }
+
+    .petal1 { transform: translate(-50%, -92%) rotate(0deg); }
+    .petal2 { transform: translate(-8%, -72%) rotate(45deg); }
+    .petal3 { transform: translate(10%, -15%) rotate(90deg); }
+    .petal4 { transform: translate(-8%, 38%) rotate(135deg); }
+    .petal5 { transform: translate(-50%, 58%) rotate(180deg); }
+    .petal6 { transform: translate(-92%, 38%) rotate(225deg); }
+    .petal7 { transform: translate(-110%, -15%) rotate(270deg); }
+    .petal8 { transform: translate(-92%, -72%) rotate(315deg); }
+
+    .flower-wrap.open .petal1 { transform: translate(-50%, -115%) rotate(0deg) scale(1.03); }
+    .flower-wrap.open .petal2 { transform: translate(8%, -88%) rotate(45deg) scale(1.03); }
+    .flower-wrap.open .petal3 { transform: translate(28%, -15%) rotate(90deg) scale(1.03); }
+    .flower-wrap.open .petal4 { transform: translate(8%, 58%) rotate(135deg) scale(1.03); }
+    .flower-wrap.open .petal5 { transform: translate(-50%, 82%) rotate(180deg) scale(1.03); }
+    .flower-wrap.open .petal6 { transform: translate(-112%, 58%) rotate(225deg) scale(1.03); }
+    .flower-wrap.open .petal7 { transform: translate(-130%, -15%) rotate(270deg) scale(1.03); }
+    .flower-wrap.open .petal8 { transform: translate(-112%, -88%) rotate(315deg) scale(1.03); }
+
+    .center {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle, var(--gold1), var(--gold2) 72%, #dd9a11);
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow:
+        inset 0 4px 10px rgba(255,255,255,0.4),
+        0 4px 14px rgba(0,0,0,0.16);
+      z-index: 3;
+      animation: centerGlow 2.2s ease-in-out infinite;
+    }
+
+    .stem {
+      position: absolute;
+      width: 10px;
+      height: 175px;
+      left: 50%;
+      top: 50%;
+      transform: translateX(-50%);
+      border-radius: 20px;
+      background: linear-gradient(180deg, var(--leaf1), var(--leaf2));
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .leaf {
+      position: absolute;
+      width: 74px;
+      height: 40px;
+      background: linear-gradient(135deg, #70dd79, #2f9d46);
+      border-radius: 0 100% 0 100%;
+      top: 72%;
+      box-shadow: inset 0 3px 8px rgba(255,255,255,0.2);
+    }
+
+    .leaf.left {
+      left: 50%;
+      transform: translateX(-100%) rotate(-25deg);
+    }
+
+    .leaf.right {
+      left: 50%;
+      transform: translateX(10%) rotate(155deg);
+    }
+
+    .hint {
+      margin-top: 325px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1rem;
+      animation: pulse 1.8s infinite;
+    }
+
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 8px 20px rgba(120, 40, 80, 0.18);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #ff69a8, #d94687);
+      color: white;
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.82);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+
+    .card {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 240, 247, 0.55);
+      backdrop-filter: blur(9px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.45s ease;
+      z-index: 20;
+    }
+
+    .card.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .card-box {
+      width: min(92vw, 560px);
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(255,255,255,0.92);
+      border-radius: 28px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 16px 50px rgba(140, 40, 90, 0.18);
+      animation: cardIn 0.45s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-box::before {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(255,182,210,0.35), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .card-box::after {
+      content: "";
+      position: absolute;
+      inset: -40px auto auto -40px;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(231,198,255,0.28), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      animation: pulse 1.5s infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-box h2 {
+      color: var(--deep);
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-box p {
+      color: #6f2b50;
+      font-size: clamp(1rem, 2.8vw, 1.12rem);
+      line-height: 1.75;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .signature {
+      font-weight: 700;
+      color: #8f3764;
+      margin-top: -6px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .close-btn {
+      border: none;
+      background: linear-gradient(135deg, #ff69a8, #d94687);
+      color: white;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(217, 70, 135, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .close-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(217, 70, 135, 0.35);
+    }
+
+    @keyframes floatFlower {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes centerGlow {
+      0%, 100% { box-shadow: inset 0 4px 10px rgba(255,255,255,0.4), 0 4px 14px rgba(0,0,0,0.16); }
+      50% { box-shadow: inset 0 4px 10px rgba(255,255,255,0.4), 0 0 24px rgba(255,190,59,0.55); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes cardIn {
+      from {
+        transform: scale(0.86) translateY(10px);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .flower-wrap {
+        transform: scale(0.92);
+      }
+
+      .flower-wrap:hover {
+        transform: scale(0.96);
+      }
+
+      .hint {
+        margin-top: 305px;
+      }
+
+      .card-box {
+        padding: 26px 18px;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <div class="glow"></div>
 
-<div class="stars"></div>
-
-<div class="container">
-  <div class="flower" onclick="showMsg()">
-    <div class="petal" style="--r:0deg"></div>
-    <div class="petal" style="--r:60deg"></div>
-    <div class="petal" style="--r:120deg"></div>
-    <div class="petal" style="--r:180deg"></div>
-    <div class="petal" style="--r:240deg"></div>
-    <div class="petal" style="--r:300deg"></div>
-    <div class="center"></div>
-    <div class="stem"></div>
-    <div class="message" id="msg">Za Legendicu 🌸</div>
+  <div class="petals-bg">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
   </div>
-</div>
 
-<script>
-for(let i=0;i<120;i++){
-  let s=document.createElement("span");
-  s.style.left=Math.random()*100+"%";
-  s.style.top=Math.random()*100+"%";
-  s.style.animationDelay=Math.random()*2+"s";
-  document.querySelector(".stars").appendChild(s);
-}
+  <div class="container">
+    <div class="title">Srećan 8. mart 💐</div>
+    <div class="subtitle">Mali cvet za veliki osmeh</div>
 
-function showMsg(){
-  document.getElementById("msg").classList.toggle("show");
-}
-</script>
+    <div class="flower-wrap" id="flowerBtn">
+      <div class="flower">
+        <div class="petal petal1"></div>
+        <div class="petal petal2"></div>
+        <div class="petal petal3"></div>
+        <div class="petal petal4"></div>
+        <div class="petal petal5"></div>
+        <div class="petal petal6"></div>
+        <div class="petal petal7"></div>
+        <div class="petal petal8"></div>
+        <div class="center"></div>
+      </div>
 
+      <div class="stem"></div>
+      <div class="leaf left"></div>
+      <div class="leaf right"></div>
+
+      <div class="hint">Klikni na cvet 🌸</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn primary" id="musicBtn">🎵 Pusti muziku</button>
+      <button class="btn secondary" id="stopBtn">🔇 Zaustavi muziku</button>
+    </div>
+  </div>
+
+  <div class="card" id="greetingCard">
+    <div class="card-box">
+      <div class="icon">🌷</div>
+      <h2>Srećan 8. mart!</h2>
+      <p>
+        Želim ti puno osmeha, mira, lepih trenutaka i pažnje koju zaslužuješ.
+        Neka ti ovaj dan bude ispunjen toplinom, radošću i sitnicama koje ulepšavaju dan.
+      </p>
+      <div class="signature">Sve najlepše 💖</div>
+      <button class="close-btn" id="closeBtn">Zatvori čestitku</button>
+    </div>
+  </div>
+
+  <!-- OVDE UBACI MUZIKU -->
+  <!-- Primer 1: ako je fajl u istom folderu, stavi src="muzika.mp3" -->
+  <!-- Primer 2: ako imas direktan link do mp3 fajla, stavi taj link -->
+  <audio id="bgMusic" loop>
+    <source src="muzika.mp3" type="audio/mpeg" />
+    Tvoj browser ne podržava audio.
+  </audio>
+
+  <script>
+    const flowerBtn = document.getElementById("flowerBtn");
+    const greetingCard = document.getElementById("greetingCard");
+    const closeBtn = document.getElementById("closeBtn");
+    const musicBtn = document.getElementById("musicBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const bgMusic = document.getElementById("bgMusic");
+
+    let openedOnce = false;
+
+    flowerBtn.addEventListener("click", async () => {
+      flowerBtn.classList.add("open");
+      greetingCard.classList.add("show");
+
+      if (!openedOnce) {
+        openedOnce = true;
+        try {
+          await bgMusic.play();
+          musicBtn.textContent = "🎵 Muzika svira";
+        } catch (e) {
+          musicBtn.textContent = "🎵 Klikni za muziku";
+        }
+      }
+    });
+
+    closeBtn.addEventListener("click", () => {
+      greetingCard.classList.remove("show");
+    });
+
+    greetingCard.addEventListener("click", (e) => {
+      if (e.target === greetingCard) {
+        greetingCard.classList.remove("show");
+      }
+    });
+
+    musicBtn.addEventListener("click", async () => {
+      try {
+        await bgMusic.play();
+        musicBtn.textContent = "🎵 Muzika svira";
+      } catch (e) {
+        alert("Dodaj mp3 fajl ili link u audio src da bi muzika radila.");
+      }
+    });
+
+    stopBtn.addEventListener("click", () => {
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+      musicBtn.textContent = "🎵 Pusti muziku";
+    });
+  </script>
 </body>
 </html>
